@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Emiliano</title>
+  <style>
+    :root{
+      --bg: #14233b;
+      --card: rgba(255,255,255,0.06);
+      --card-strong: rgba(255,255,255,0.10);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.72);
+      --soft: rgba(255,255,255,0.12);
+      --border: rgba(255,255,255,0.14);
+      --accent: #7dd3fc; /* celeste suave */
+      --accent2: #a78bfa; /* violeta suave */
+      --shadow: 0 18px 50px rgba(0,0,0,0.45);
+      --radius: 18px;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(125,211,252,0.18), transparent 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(167,139,250,0.16), transparent 55%),
+        radial-gradient(1000px 700px at 50% 110%, rgba(34,197,94,0.10), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    a{
+      color: var(--text);
+      text-decoration: none;
+    }
+    a:hover{ text-decoration: underline; }
+
+    .wrap{
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 18px 60px;
+    }
+
+    /* Top bar */
+    .topbar{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(0,0,0,0.20);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.30);
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+    }
+
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 210px;
+    }
+    .avatar{
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.10);
+    }
+    .brand strong{ font-size: 14px; letter-spacing: 0.2px; }
+    .brand span{
+      display:block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -2px;
+    }
+
+    .nav{
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav a{
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+    .nav a:hover{
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+      text-decoration: none;
+    }
+
+    .actions{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 210px;
+      justify-content: flex-end;
+    }
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:hover{
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.22);
+      text-decoration: none;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      border: 1px solid rgba(125,211,252,0.40);
+      background: linear-gradient(135deg, rgba(125,211,252,0.20), rgba(167,139,250,0.16));
+    }
+
+    /* Hero */
+    .hero{
+      margin-top: 26px;
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset: -1px;
+      background: radial-gradient(900px 300px at 20% 0%, rgba(125,211,252,0.18), transparent 55%),
+                  radial-gradient(700px 250px at 85% 0%, rgba(167,139,250,0.14), transparent 55%);
+      pointer-events:none;
+    }
+    .hero > *{ position: relative; z-index: 1; }
+
+    .kicker{
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.20);
+    }
+    .dot{
+      width: 8px; height: 8px; border-radius: 99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(125,211,252,0.14);
+    }
+
+    h1{
+      margin: 14px 0 6px;
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+    }
+    .subtitle{
+      margin: 0;
+      color: var(--muted);
+      max-width: 78ch;
+      font-size: 15px;
+    }
+
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(0,0,0,0.18);
+      backdrop-filter: blur(10px);
+      padding: 18px;
+    }
+    .card h2{
+      margin: 0 0 10px;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .badges{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .badge{
+      font-size: 12px;
+      color: rgba(255,255,255,0.86);
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .grid{
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .col-6{ grid-column: span 6; }
+    .col-12{ grid-column: span 12; }
+
+    .section-title{
+      margin: 28px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.90);
+      letter-spacing: 0.2px;
+    }
+    .section-title small{
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .project{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+      padding: 16px;
+    }
+    .project strong{
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .project p{
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .meta{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .meta .pill{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.22);
+      border: 1px solid var(--border);
+      color: rgba(255,255,255,0.84);
+    }
+    .links{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer{
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .brand, .actions{ min-width: auto; }
+      .col-6{ grid-column: span 12; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="brand">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <strong>Emiliano</strong>
+          <span>Analista de Sistemas · Backend & Datos</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#skills">Skills</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="actions">
+        <a class="btn" href="#proyectos">Ver proyectos</a>
+        <a class="btn primary" href="#contacto">Contactar</a>
+      </div>
+    </div>
+
+    <section class="hero" id="sobre-mi">
+      <div class="kicker"><span class="dot"></span> Portfolio técnico · En construcción (honesto y actualizado)</div>
+      <h1>Analista de sistemas orientado a lógica, datos y flujo de información</h1>
+      <p class="subtitle">
+        Soy analista de sistemas con una orientación práctica hacia el manejo de datos, la lógica y el flujo de información.
+        Me interesa comprender cómo operan los sistemas internamente, analizarlos y mejorarlos, priorizando soluciones concretas
+        por sobre lo meramente teórico. Actualmente construyo experiencia en backend y gestión de datos a través de proyectos prácticos,
+        con el objetivo de seguir creciendo profesionalmente, aportar valor y adaptarme a distintas necesidades técnicas.
+        Me caracterizo por una rápida capacidad de adaptación, pensamiento analítico y un enfoque metódico y estructurado para resolver
+        problemas, buscando siempre entender el porqué de las cosas para trabajar con mayor criterio y eficiencia.
+      </p>
+
+      <div class="hero-grid">
+        <div class="card" id="skills">
+          <h2>🧰 Skills principales</h2>
+          <div class="badges">
+            <span class="badge">SQL</span>
+            <span class="badge">Power BI</span>
+            <span class="badge">QA / Testing</span>
+            <span class="badge">Documentación técnica</span>
+            <span class="badge">Soporte técnico</span>
+            <span class="badge">Node.js (en progreso)</span>
+            <span class="badge">APIs REST (en progreso)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🎯 Objetivo profesional</h2>
+          <p style="margin:0;color:var(--muted);font-size:13px;">
+            Desarrollarme en backend y gestión de datos, fortaleciendo experiencia práctica en lógica, APIs y estructura de sistemas,
+            aplicando un enfoque técnico orientado a entender y mejorar cómo funcionan las soluciones.
+          </p>
+          <div class="badges" style="margin-top:12px;">
+            <span class="badge">Enfoque práctico</span>
+            <span class="badge">Aprendizaje por proyectos</span>
+            <span class="badge">Optimización</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="proyectos">🚀 Proyectos <small>lo que existe / lo que está en roadmap</small></h2>
+
+    <div class="grid">
+      <div class="project col-6">
+        <strong>Roadmap — API REST CRUD (Node.js/Express)</strong>
+        <div class="meta">
+          <span class="pill">Estado: planificado</span>
+          <span class="pill">Backend</span>
+          <span class="pill">APIs</span>
+        </div>
+        <p>
+          CRUD con validaciones, manejo de errores y estructura por capas. Evolución: JSON → SQL.
+        </p>
+        <div class="links">
+          <a class="btn" href="#" onclick="alert('Cuando tengas el repo, acá va el link a GitHub'); return false;">GitHub</a>
+          <a class="btn" href="#" onclick="alert('Cuando tengas demo, acá va el link'); return false;">Demo</a>
+        </div>
+      </div>
+
+      <div class="project col-6">
+        <strong>Roadmap — Dashboard Power BI (KPIs operativos)</strong>
+        <div class="meta">
+          <span class="pill">Estado: planificado</span>
+          <span class="pill">Datos</span>
+          <span class="pill">BI</span>
+        </div>
+        <p>
+          Modelo de datos + medidas básicas + visuales enfocados en seguimiento. Dataset de ejemplo o propio.
+        </p>
+        <div class="links">
+          <a class="btn" href="#" onclick="alert('Cuando tengas el PBIX o capturas, acá lo linkeamos'); return false;">Archivo/Demo</a>
+        </div>
+      </div>
+
+      <div class="project col-12">
+        <strong>Roadmap — Sistema simple de tareas (reglas y estados)</strong>
+        <div class="meta">
+          <span class="pill">Estado: planificado</span>
+          <span class="pill">Lógica</span>
+          <span class="pill">Estructura</span>
+        </div>
+        <p>
+          Modelo de tareas con estados, reglas de negocio y trazabilidad. Ideal para mostrar pensamiento lógico y estructura.
+        </p>
+        <div class="links">
+          <a class="btn" href="#" onclick="alert('Cuando exista el repo, lo linkeamos acá'); return false;">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="contacto">📬 Contacto <small>dejalo simple y profesional</small></h2>
+
+    <div class="grid">
+      <div class="card col-6">
+        <h2>Datos</h2>
+        <p style="margin:0;color:var(--muted);font-size:13px;">
+          <strong>Email:</strong> tuemail@mail.com<br>
+          <strong>GitHub:</strong> github.com/tu-usuario<br>
+          <strong>LinkedIn:</strong> linkedin.com/in/tu-perfil
+        </p>
+      </div>
+
+      <div class="card col-6">
+        <h2>Disponibilidad</h2>
+        <p style="margin:0;color:var(--muted);font-size:13px;">
+          Abierto a posiciones <strong>presencial / híbrido / remoto</strong> según la propuesta.<br>
+          Enfoque: backend, datos, soporte técnico y optimización de procesos.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      © <span id="year"></span> · Portfolio personal · Actualizado manualmente
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
